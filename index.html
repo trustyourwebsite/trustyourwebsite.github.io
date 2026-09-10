@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TrustYourWebsite open source: compliance CLIs for headers, DNS and cookies</title>
+<meta name="description" content="Three zero-dependency Node.js CLIs that check HTTP security headers, SPF/DKIM/DMARC email authentication and cookie consent behaviour. MIT licensed, CI-friendly.">
+<link rel="canonical" href="https://trustyourwebsite.github.io/">
+<style>
+  :root {
+    --bg: #0b1020;
+    --panel: #131a33;
+    --ink: #e7ecf7;
+    --muted: #98a2c2;
+    --accent: #6ee7b7;
+    --accent-ink: #052e1a;
+    --border: #232b4a;
+  }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--ink);
+    background: radial-gradient(1200px 600px at 70% -10%, #1c2550 0%, var(--bg) 60%);
+    min-height: 100vh;
+  }
+  a { color: var(--accent); }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 32px 24px 80px; }
+  .eyebrow { color: var(--accent); font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+  h1 { font-size: clamp(28px, 4.2vw, 44px); line-height: 1.15; margin: 12px 0 16px; letter-spacing: -0.02em; }
+  .lede { font-size: 18px; color: var(--muted); max-width: 720px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; margin: 40px 0; }
+  .panel { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 22px; }
+  .panel h2 { margin-top: 0; font-size: 20px; }
+  .panel h2 a { text-decoration: none; }
+  .panel p { color: var(--muted); font-size: 15px; }
+  .panel code { background: rgba(0,0,0,.35); border-radius: 5px; padding: 2px 6px; font-size: 13px; display: inline-block; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+  .btn { display: inline-block; padding: 11px 18px; border-radius: 9px; border: 1px solid var(--border); text-decoration: none; font-weight: 600; font-size: 15px; }
+  .btn-primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  .btn-ghost { background: transparent; color: var(--ink); }
+  .btn-ghost:hover { background: var(--panel); }
+  footer { margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--border); color: var(--muted); font-size: 14px; }
+  footer a { font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="eyebrow">Open source &middot; MIT &middot; Zero dependencies</div>
+  <h1>Compliance checks you can run from the command line.</h1>
+  <p class="lede">
+    Three small Node.js CLIs, each pulled out of the TrustYourWebsite scanner so you can run one
+    check on its own. No build step, no dependencies, and every one exits non-zero on failure so
+    it drops straight into CI.
+  </p>
+
+  <div class="grid">
+    <div class="panel">
+      <h2><a href="https://trustyourwebsite.github.io/security-headers/">security-headers</a></h2>
+      <p>Grades HSTS, CSP, X-Frame-Options, Referrer-Policy and the rest from A+ to F, and tells you what each missing header exposes.</p>
+      <code>npx @trustyourwebsite/security-headers</code>
+    </div>
+    <div class="panel">
+      <h2><a href="https://trustyourwebsite.github.io/dns-auth-check/">dns-auth-check</a></h2>
+      <p>Validates SPF, DKIM, DMARC, BIMI and MTA-STS, with recursive SPF lookup counting and automatic DKIM selector discovery.</p>
+      <code>npx @trustyourwebsite/dns-auth-check</code>
+    </div>
+    <div class="panel">
+      <h2><a href="https://trustyourwebsite.github.io/cookie-consent-validator/">cookie-consent-validator</a></h2>
+      <p>Clicks "Reject All" in a real browser, waits, then checks which tracking cookies and requests survived the rejection.</p>
+      <code>npx @trustyourwebsite/cookie-consent-validator</code>
+    </div>
+  </div>
+
+  <h2>Want the whole site checked, not one thing?</h2>
+  <p class="lede">
+    Each CLI covers a single check. The hosted scanner runs all of them across every page, plus
+    accessibility, TLS and policy text, and returns one report. Free risk score, paid report for
+    the finding-level detail. Technical analysis, not legal advice.
+  </p>
+  <div class="cta-row">
+    <a class="btn btn-primary" href="https://trustyourwebsite.com/eu/en">EU or UK? Free scan at trustyourwebsite.com &rarr;</a>
+    <a class="btn btn-ghost" href="https://getuptocode.com">US or Canada? Free scan at getuptocode.com &rarr;</a>
+  </div>
+
+  <footer>
+    MIT licensed. Built by <a href="https://trustyourwebsite.com/eu/en">TrustYourWebsite</a>, automated website
+    compliance scanning for businesses in the EU and the UK, and <a href="https://getuptocode.com">Get Up to Code</a>,
+    the same scanner for the United States and Canada.
+  </footer>
+
+</div>
+</body>
+</html>
